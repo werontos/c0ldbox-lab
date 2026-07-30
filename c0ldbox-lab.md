@@ -54,51 +54,84 @@ Lets modify our footer
 
 we can use this php revshell as an example
 https://github.com/pentestmonkey/php-reverse-shell/blob/master/php-reverse-shell.php
-![[Pasted image 20260728191230.png]]
+
+<img width="1582" height="749" alt="image" src="https://github.com/user-attachments/assets/98ed157b-fcdc-47f3-88ee-6d66af2f52a6" />
+
 From here we need to change the port and ip to our's
 In my case ill use netcat as a listener
 nc -lnvp 3333
-![[Pasted image 20260728191313.png]]
+
+<img width="1096" height="552" alt="image" src="https://github.com/user-attachments/assets/52d0c338-0576-4658-99e9-1c7f4a4c9dce" />
+
 Then modify the rev shell
-![[Pasted image 20260728191446.png]]
-![[Pasted image 20260728191709.png]]
+
+<img width="1002" height="602" alt="image" src="https://github.com/user-attachments/assets/b0c594ad-8cbb-4ad1-acdf-32c6190aeda0" />
+
+<img width="1086" height="550" alt="image" src="https://github.com/user-attachments/assets/44aa9dd9-caf3-4368-a1dd-7975eb2c3a08" />
+
 We got our shell, lets upgrade our shell
 python3 -c 'import pty; pty.spawn("/bin/bash")'
-![[Pasted image 20260728192121.png]]
+
+<img width="1086" height="549" alt="image" src="https://github.com/user-attachments/assets/76f71537-26b7-4801-9c77-19643deed53a" />
+
 It gives us more flexibility
 Lets analyze the wp content which is located /var/www/html
-![[Pasted image 20260728192403.png]]
+
+<img width="1082" height="365" alt="image" src="https://github.com/user-attachments/assets/e1261d72-1a0a-4044-b6fd-a4a41dae407c" />
+
 Lets analyze the wp-config.php
-![[Pasted image 20260728192516.png]]
+
+<img width="1087" height="545" alt="image" src="https://github.com/user-attachments/assets/47d0a532-a55f-47e1-9406-cabc5b6a6c3a" />
+
 here we got a c0ldd password, but for the MySQL, maybe hes not well educated and hes using this password everywhere, lets try to su in it
 `su c0ldd`
-![[Pasted image 20260728192646.png]]
+
+<img width="1094" height="552" alt="image" src="https://github.com/user-attachments/assets/8f2cfc85-2d33-4815-ac3f-8b1fab584768" />
+
 Yes he is
 we are c0ldd now, lets start our privilege escalation
 we have a file named user.txt lets read it
-![[Pasted image 20260728193359.png]]
+
+<img width="523" height="122" alt="image" src="https://github.com/user-attachments/assets/de08f919-9689-4681-b6a4-cd6ea161aecf" />
+
 its default base64 
 Lets decode it
-![[Pasted image 20260728193445.png]]
-![[Pasted image 20260728193453.png]]
+
+<img width="1483" height="810" alt="image" src="https://github.com/user-attachments/assets/58d461fa-3823-47ca-8040-0ad880e12b0b" />
+<img width="1332" height="362" alt="image" src="https://github.com/user-attachments/assets/9d96a87e-6d19-4d33-aa23-919ba4a5be5b" />
+
 lets see what we can run using sudo
 sudo -l
-![[Pasted image 20260728195901.png]]
+
+<img width="783" height="213" alt="image" src="https://github.com/user-attachments/assets/e812ed30-9bdd-4751-9a42-96d8b5c79f36" />
+
 As we can see, we can use vim, chmod, ftp as a sudo
 you can use that site:
 https://gtfobins.org/gtfobins
 lets start with chmod 
 LFILE=root
 sudo chmod 6777 $LFILE
-![[Pasted image 20260728201540.png]]
+
+<img width="1085" height="545" alt="image" src="https://github.com/user-attachments/assets/6b9864d6-a038-4e8d-bd09-5c800e131c75" />
+
 and here we got access to root folder
 Second one will be ftp
-![[Pasted image 20260728202024.png]]
+
+<img width="978" height="377" alt="image" src="https://github.com/user-attachments/assets/8e964384-ad9d-4cba-8956-c908d29110f0" />
+
 so lets use
 sudo ftp
 !/bin/sh
-![[Pasted image 20260728202142.png]]
+
+<img width="433" height="175" alt="image" src="https://github.com/user-attachments/assets/4815bda1-f6e6-4a67-a8d6-2fc23c638ccd" />
+
 and the last one is vim
-![[Pasted image 20260728202357.png]]
-![[Pasted image 20260728202404.png]]
+
+<img width="825" height="454" alt="image" src="https://github.com/user-attachments/assets/37f8e59b-fb84-4875-950e-ddeac87644cd" />
+
+
+<img width="624" height="352" alt="image" src="https://github.com/user-attachments/assets/bfcc2981-5c7a-4b82-bf0e-c81c216a49de" />
+
+<img width="416" height="162" alt="image" src="https://github.com/user-attachments/assets/9521f7a2-c537-41c5-bf42-ca95c7ae34d7" />
+
 Thats all
