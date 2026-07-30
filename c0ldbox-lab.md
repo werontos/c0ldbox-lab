@@ -2,14 +2,14 @@
 ---
 Lets start from scanning
 ```bash
-`sudo netdiscover -r 192.168.0.0/24`
+sudo netdiscover -r 192.168.0.0/24
 ```
 
 <img width="863" height="524" alt="image" src="https://github.com/user-attachments/assets/11acb3b2-e018-45e7-8d86-48a5e3600a94" />
 
 Lets scan our target aggressively using -A and all ports -p-
 ```bash
-`nmap -A -p- 192.168.0.15`
+nmap -A -p- 192.168.0.15
 ```
 <img width="686" height="469" alt="image" src="https://github.com/user-attachments/assets/a44f0540-0e9d-4a45-8a13-3a0da28fbe8a" />
 
