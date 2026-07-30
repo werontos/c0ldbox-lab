@@ -3,7 +3,7 @@
 Lets start from scanning
 `sudo netdiscover -r 192.168.0.0/24`
 
-<img width="869" height="539" alt="image" src="https://github.com/user-attachments/assets/5c0a8135-0824-4f85-a839-6f17fad45286" />
+<img width="863" height="524" alt="image" src="https://github.com/user-attachments/assets/11acb3b2-e018-45e7-8d86-48a5e3600a94" />
 
 Lets scan our target aggressively using -A and all ports -p-
 `nmap -A -p- 192.168.0.15`
