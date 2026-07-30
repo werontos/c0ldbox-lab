@@ -1,4 +1,4 @@
-#C0ldBox Lab
+# C0ldBox Lab
 ---
 Lets start from scanning
 `sudo netdiscover -r 192.168.0.0/24`
