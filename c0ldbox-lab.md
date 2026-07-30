@@ -17,7 +17,7 @@ Lets enter the site
 
 <img width="1408" height="714" alt="image" src="https://github.com/user-attachments/assets/1fd4f4c1-33da-4879-94e0-9911ffb24361" />
 
-And immediately we can see that site powered by wordpress which can push us to scan it using some wpscan and gobuster
+And immediately we can see that site powered by wordpress which can push us to scan it using some tools, for example wpscan and gobuster
 Lets begin with the brute some directories
 gobuster dir -u http://192.168.0.15/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
 
