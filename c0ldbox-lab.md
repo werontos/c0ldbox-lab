@@ -2,36 +2,56 @@
 ---
 Lets start from scanning
 `sudo netdiscover -r 192.168.0.0/24`
-![[Pasted image 20260728144742.png|697]]
+
+<img width="869" height="539" alt="image" src="https://github.com/user-attachments/assets/5c0a8135-0824-4f85-a839-6f17fad45286" />
+
 Lets scan our target aggressively using -A and all ports -p-
 `nmap -A -p- 192.168.0.15`
-![[Pasted image 20260728174000.png]]
+
+<img width="686" height="469" alt="image" src="https://github.com/user-attachments/assets/a44f0540-0e9d-4a45-8a13-3a0da28fbe8a" />
+
 Here we got 2 ports opened
 First one is 80 which is http webpage
 Second one is 4512 which is aka hidden ssh XD
 Lets enter the site
-![[Pasted image 20260728180029.png]]
+
+<img width="1408" height="714" alt="image" src="https://github.com/user-attachments/assets/1fd4f4c1-33da-4879-94e0-9911ffb24361" />
+
 And immediately we can see that site powered by wordpress which can push us to scan it using some wpscan and gobuster
 Lets begin with the brute some directories
 gobuster dir -u http://192.168.0.15/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
-![[Pasted image 20260728181921.png]]
+
+<img width="907" height="543" alt="image" src="https://github.com/user-attachments/assets/077d69e7-1458-4294-bc46-aaf15b8f8be7" />
+
 We can see /hidden/ directory and wp-admin which is default directory on wordpress, lets open up /hidden/ and check whats inside of it
-![[Pasted image 20260728182243.png]]
+
+<img width="1712" height="925" alt="image" src="https://github.com/user-attachments/assets/d5fa6df4-5e66-4903-aaf6-d8aaff9ad548" />
+
 I can assume that we have hugo as a username here and 2 other users
 Scan our target using wpscan
 wpscan --url http://192.168.0.15/ -e
-![[Pasted image 20260728184953.png]]
+
+<img width="1075" height="540" alt="image" src="https://github.com/user-attachments/assets/a2e3eeb9-17c2-4794-8efc-2f553e934b14" />
+
 As we can see there is 3 users identified
 Lets brute our c0ldd using the same wpscan tool
 wpscan --url http://192.168.0.15/ -U c0ldd -P /usr/share/wordlists/rockyou.txt
-![[Pasted image 20260728190058.png]]
+
+<img width="891" height="445" alt="image" src="https://github.com/user-attachments/assets/24e71d53-e01e-4f22-a3ad-43025a144519" />
 As we can see here is our admin account creds, lets use them to enter wordpress admin panel
-![[Pasted image 20260728190845.png]]
+
+<img width="606" height="640" alt="image" src="https://github.com/user-attachments/assets/21555f0e-d161-41b2-8993-a417de485493" />
+
 And we are in
-![[Pasted image 20260728190857.png]]
+
+<img width="1737" height="804" alt="image" src="https://github.com/user-attachments/assets/ce324df1-444f-4646-91f7-8bf388b3b9df" />
+
 As we know, wordpress has theme editor and we can modify footer header or smth else to get a reverse shell
 Lets modify our footer
-![[Pasted image 20260728191130.png]]
+
+<img width="1713" height="899" alt="image" src="https://github.com/user-attachments/assets/ccf9edab-d38e-421d-8bd9-1d751c5bd21f" />
+
+
 we can use this php revshell as an example
 https://github.com/pentestmonkey/php-reverse-shell/blob/master/php-reverse-shell.php
 ![[Pasted image 20260728191230.png]]
